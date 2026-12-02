@@ -1,0 +1,43 @@
+name: Build Dash Essential
+on:
+  push:
+    branches: [dash]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: rustup target add aarch64-linux-android
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.9"
+          channel: stable
+      - name: SDK and Engine
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          [ -d "$SDK/platforms/android-36" ] || (yes || true) | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
+          mkdir -p runtime/flutter-engine/prebuilt/android-arm64
+          curl -sL -o /tmp/r.zip "https://github.com/NEESCHAL-3/Rodin-Essential/releases/download/v1.18.5/Rodin-Essential-KernelSU-Next-Magisk-v1.18.5.zip"
+          python3 -c 'import io,zipfile; a=zipfile.ZipFile(io.BytesIO(zipfile.ZipFile("/tmp/r.zip").read("app/RodinEssential.apk"))); d="runtime/flutter-engine/prebuilt/android-arm64/"; open(d+"libflutter_engine.so","wb").write(a.read("lib/arm64-v8a/libflutter_engine.so")); open(d+"icudtl.dat","wb").write(a.read("assets/icudtl.dat"))'
+      - name: Key and Build
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+          RODIN_KEYSTORE: /tmp/dash.jks
+          RODIN_KEY_ALIAS: dashkey
+          RODIN_KEYSTORE_PASS: dashbuild
+          RODIN_KEY_PASS: dashbuild
+        run: |
+          keytool -genkeypair -keystore /tmp/dash.jks -storetype JKS -storepass dashbuild -keypass dashbuild -alias dashkey -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Dash,O=ajith037,C=IN"
+          keytool -list -v -keystore /tmp/dash.jks -alias dashkey -storepass dashbuild | awk '/^[[:space:]]*SHA256:/ && !d {gsub(/:/,"",$2); print tolower($2); d=1}' > android/package/release-cert.sha256
+          flutter pub get --directory ui/flutter
+          ./tools/build-kernelsu-next-module.sh
+          cp out/Rodin-Essential-KernelSU-Next-Magisk.zip out/Dash-Essential-v1.18.5.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dash-Essential-v1.18.5
+          path: out/Dash-Essential-v1.18.5.zip
