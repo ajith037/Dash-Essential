@@ -5233,7 +5233,7 @@ class SupportScreen extends StatelessWidget {
         _CommunityCard(
           title: 'GitHub Repository',
           subtitle: 'Star, fork, and inspect the open-source code',
-          badge: 'NEESCHAL-3',
+          badge: 'ajith037',
           iconWidget: GithubIcon(color: colors.primary, size: 22),
           accent: colors.primary,
           onTap: () => _openLink(0),
@@ -5244,7 +5244,7 @@ class SupportScreen extends StatelessWidget {
         _CommunityCard(
           title: 'Telegram Community',
           subtitle: 'Join device discussions, chat & get instant support',
-          badge: '@PocoX7ProNepalChat',
+          badge: '@POCOX8ProMaxID',
           iconWidget: const Icon(
             Icons.send_rounded,
             size: 20,

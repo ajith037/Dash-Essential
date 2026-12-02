@@ -4,13 +4,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:pivotX="54"
-        android:pivotY="54">
-        <!-- Clean Crisp Solid White "R" Monogram -->
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M33,78 L33,33 C33,31 35,30 37,30 L61,30 C74,30 74,54 61,54 L45,54 L62,76 C63,78 62,79 59,79 L48,79 L35,59 L35,78 Z M45,38 L59,38 C65,38 65,46 59,46 L45,46 Z" />
-    </group>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M29,31 L49,31 A23,23 0 0,1 49,77 L29,77 Z M40,42 L49,42 A12,12 0 0,1 49,66 L40,66 Z" />
+    <path
+        android:fillColor="#FFFF2438"
+        android:pathData="M69,24.5 L71.35,30.76 L78.04,31.06 L72.80,35.24 L74.58,41.69 L69,38 L63.42,41.69 L65.20,35.24 L59.96,31.06 L66.65,30.76 Z" />
 </vector>
