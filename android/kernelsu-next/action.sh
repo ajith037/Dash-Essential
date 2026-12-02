@@ -3,7 +3,7 @@
 MODDIR=${0%/*}
 RODIN_CTL="$MODDIR/bin/rodin_ctl"
 
-echo "Rodin Essential"
+echo "Dash Essential"
 echo ""
 
 if [ -f "$MODDIR/rom-native-mode" ]; then
@@ -56,7 +56,7 @@ if [ "$RODIN_APP_CLIENT_SEEN" = "1" ]; then
         *) echo "App IPC: verified" ;;
     esac
 else
-    echo "App IPC: not verified yet; open Rodin Essential once"
+    echo "App IPC: not verified yet; open Dash Essential once"
 fi
 
 echo "$RODIN_SNAPSHOT" | tr ';' '\n' | grep -E '^(io|touch|touch_ack|touch_resampler_ready|perf)=' 2>/dev/null

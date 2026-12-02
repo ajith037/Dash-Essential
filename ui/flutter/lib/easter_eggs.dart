@@ -65,7 +65,7 @@ class _RodinVersionSecretState extends State<RodinVersionSecret> {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: 'Rodin Essential version ${widget.version}',
+    label: 'Dash Essential version ${widget.version}',
     hint: 'Tap four times to discover a secret',
     child: PressScale(
       enableHaptics: false,
@@ -306,7 +306,7 @@ class _RodinSecretRoomState extends State<RodinSecretRoom>
                               ]),
                               child: Semantics(
                                 button: true,
-                                label: 'Rodin Essential logo',
+                                label: 'Dash Essential logo',
                                 hint:
                                     'Tap for a joke. Hold, then release to play Aurora Drift.',
                                 child: GestureDetector(

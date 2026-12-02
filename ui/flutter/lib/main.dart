@@ -85,7 +85,7 @@ extension RodinScreenName on RodinScreen {
   String get title {
     switch (this) {
       case RodinScreen.home:
-        return 'Rodin Essential';
+        return 'Dash Essential';
       case RodinScreen.hubs:
         return 'Control Hubs';
       case RodinScreen.support:
@@ -211,7 +211,7 @@ class RodinEssentialApp extends StatelessWidget {
       valueListenable: RodinThemeController.mode,
       builder: (BuildContext context, ThemeMode themeMode, Widget? child) {
         return MaterialApp(
-          title: 'Rodin Essential',
+          title: 'Dash Essential',
           debugShowCheckedModeBanner: false,
           scrollBehavior: const RodinScrollBehavior(),
           themeMode: themeMode,
@@ -1453,9 +1453,9 @@ class _ServiceSettingsCardState extends State<_ServiceSettingsCard> {
               ? (_reset
                     ? 'All device controls reset.'
                     : RodinBackend.instance.serviceEnabled
-                    ? 'Rodin Essential enabled.'
-                    : 'Rodin Essential disabled. Your preferences are saved.')
-              : 'Some settings could not be restored. Rodin Essential control remains paused. Retry or check backend diagnostics.';
+                    ? 'Dash Essential enabled.'
+                    : 'Dash Essential disabled. Your preferences are saved.')
+              : 'Some settings could not be restored. Dash Essential control remains paused. Retry or check backend diagnostics.';
         });
       }
     });
@@ -1539,7 +1539,7 @@ class _ServiceSettingsCardState extends State<_ServiceSettingsCard> {
                       const SizedBox(width: 12),
                       const Expanded(
                         child: Text(
-                          'Enable Rodin Essential',
+                          'Enable Dash Essential',
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
@@ -1755,7 +1755,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _choosingPhoto = false;
         _photoMessage =
             'Photo access was not granted. '
-            'Rodin Essential keeps working '
+            'Dash Essential keeps working '
             'normally without it.';
       });
 
@@ -1913,7 +1913,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         const Text(
-                          'Rodin Essential Custom Surface',
+                          'Dash Essential Custom Surface',
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
@@ -2269,7 +2269,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Use Android automatically or force Rodin Essential to Light or pure AMOLED Black.',
+                'Use Android automatically or force Dash Essential to Light or pure AMOLED Black.',
                 style: TextStyle(
                   fontSize: 11.5,
                   color: colors.onSurfaceVariant,
@@ -2692,7 +2692,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'The selected image is copied into Rodin Essential private storage so it remains usable after photo permission changes.',
+                    'The selected image is copied into Dash Essential private storage so it remains usable after photo permission changes.',
                     style: TextStyle(
                       fontSize: 11.5,
                       height: 1.32,
@@ -3075,7 +3075,7 @@ class HomeScreen extends StatelessWidget {
     return RodinScrollPage(
       children: <Widget>[
         const RodinHeader(
-          title: 'Rodin Essential',
+          title: 'Dash Essential',
           subtitle: 'Precision you can feel.',
           large: false,
         ),
@@ -4011,7 +4011,7 @@ class _DisclaimerCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Rodin Essential provides direct kernel hardware tuning, MediaTek Mali GPU frequency locks, independent CPU frequency and topology control, and AIDL display calibrations via native ROM system interfaces. GPU modes never change CPU settings. Gaming Dynamic and Extreme Beast intentionally override only the vendor GPU cooling cap; sustained high clocks can cause severe heat, battery drain, instability, or hardware damage.',
+            'Dash Essential provides direct kernel hardware tuning, MediaTek Mali GPU frequency locks, independent CPU frequency and topology control, and AIDL display calibrations via native ROM system interfaces. GPU modes never change CPU settings. Gaming Dynamic and Extreme Beast intentionally override only the vendor GPU cooling cap; sustained high clocks can cause severe heat, battery drain, instability, or hardware damage.',
             style: TextStyle(
               fontSize: 11.2,
               height: 1.45,
@@ -5098,7 +5098,7 @@ class SupportScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         const Text(
-                          'Rodin Essential',
+                          'Dash Essential',
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w900,
@@ -5289,7 +5289,7 @@ class SupportScreen extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                'Built-in System Component for Rodin ROMs • Zero Telemetry',
+                'Built-in System Component for Dash ROMs • Zero Telemetry',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 10,
@@ -5521,7 +5521,7 @@ class _ChargingScreenState extends State<ChargingScreen> {
                 DetailHeader(title: 'Charging Control', onBack: widget.onBack),
                 const SizedBox(height: 3),
                 Text(
-                  'Rodin-native power ceilings with verified live telemetry',
+                  'Dash-native power ceilings with verified live telemetry',
                   style: TextStyle(
                     fontSize: 13.5,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -5605,7 +5605,7 @@ class _BypassChargingCardState extends State<_BypassChargingCard> {
       return 'Connect to the device backend to check kernel bypass support.';
     }
     if (!snapshot.serviceEnabled) {
-      return 'Rodin Essential is disabled. Enable it in Settings to use bypass charging.';
+      return 'Dash Essential is disabled. Enable it in Settings to use bypass charging.';
     }
     if (_pending != null) return 'Applying the kernel bypass setting…';
     if (!RodinBackend.instance.bypassChargingSupported) {
@@ -5623,7 +5623,7 @@ class _BypassChargingCardState extends State<_BypassChargingCard> {
     }
     final int threshold = RodinBackend.instance.bypassThreshold;
     if (RodinBackend.instance.bypassPhase == 1) {
-      return 'OEM charging continues below $threshold%. At $threshold%, Rodin Essential '
+      return 'OEM charging continues below $threshold%. At $threshold%, Dash Essential '
           'requests bypass automatically. Charging resumes only if the level '
           'falls two percentage points below the threshold.';
     }
@@ -5637,7 +5637,7 @@ class _BypassChargingCardState extends State<_BypassChargingCard> {
     }
     if (RodinBackend.instance.bypassPhase == 7) {
       return 'Battery current shows charging despite the bypass request. '
-          'Rodin Essential is not reporting this as working bypass.';
+          'Dash Essential is not reporting this as working bypass.';
     }
     if (!_directPowerConfirmed) {
       return 'The kernel charge-pause request is active. Power negotiation and '
@@ -6340,7 +6340,7 @@ class _ChargingModeCardState extends State<_ChargingModeCard> {
   String _detail(int selected) {
     if (!snapshot.ready) return 'Charging backend unavailable';
     if (!RodinBackend.instance.chargingControlSupported) {
-      return 'Rodin Essential FCC control is unavailable on this kernel';
+      return 'Dash Essential FCC control is unavailable on this kernel';
     }
     if (RodinBackend.instance.bypassChargingEnabled) {
       return 'Disable Bypass Charging to use charging profiles';
@@ -6353,7 +6353,7 @@ class _ChargingModeCardState extends State<_ChargingModeCard> {
     }
     return selected == 0
         ? 'ROM and battery controller manage charging'
-        : 'Rodin Essential fast-charge path · $selected W maximum';
+        : 'Dash Essential fast-charge path · $selected W maximum';
   }
 
   void _select(int profile) {
@@ -7049,7 +7049,7 @@ class _TouchBoostScreenState extends State<TouchBoostScreen> {
     1 => '240 Hz native timing · simple testers display about 250',
     2 => '480 Hz native timing · simple testers display about 500',
     3 => 'Precise 1 ms Android output · native source remains 480 Hz',
-    _ => 'Rodin Essential override released · ROM-managed timing',
+    _ => 'Dash Essential override released · ROM-managed timing',
   };
 
   Color _profileAccent(int profile) => switch (profile) {
@@ -7088,7 +7088,7 @@ class _TouchBoostScreenState extends State<TouchBoostScreen> {
         final String engine = switch (controlPath) {
           1 => 'Vendor HAL',
           2 => 'Direct driver fallback',
-          3 => 'Rodin Essential 1 ms output scheduler',
+          3 => 'Dash Essential 1 ms output scheduler',
           _ => snapshot.touchHal == 1 ? 'Vendor HAL ready' : 'Unavailable',
         };
         final bool applying =
@@ -7117,7 +7117,7 @@ class _TouchBoostScreenState extends State<TouchBoostScreen> {
               title: _profileTitle(activeProfile),
               subtitle: snapshot.touchHal == 1
                   ? '${_profileRate(activeProfile)} · $panel · $engine'
-                  : 'Rodin Essential touch engine unavailable on this vendor stack',
+                  : 'Dash Essential touch engine unavailable on this vendor stack',
             ),
             const SizedBox(height: 12),
             _TouchProfileGrid(
@@ -7162,7 +7162,7 @@ class _TouchBoostScreenState extends State<TouchBoostScreen> {
                         const SizedBox(height: 3),
                         Text(
                           oemManaged
-                              ? 'No Rodin Essential fixed-rate profile is active. Your ROM manages touch timing.'
+                              ? 'No Dash Essential fixed-rate profile is active. Your ROM manages touch timing.'
                               : !applying && touchAck == 1
                               ? 'Reasserted after boot, screen wake, and vendor resets'
                               : 'Waiting for the panel HAL to confirm every required mode',
@@ -7575,7 +7575,7 @@ class _DisplayStudioScreenState extends State<DisplayStudioScreen> {
           child: _InfoBlock(
             title: 'ROM ownership',
             text:
-                'OEM Control stops Rodin Essential from applying this setting at boot or wake. Saved overrides restore automatically. Returning to OEM does not guess your ROM’s colour profile: the current appearance can remain until your ROM reapplies its display settings.',
+                'OEM Control stops Dash Essential from applying this setting at boot or wake. Saved overrides restore automatically. Returning to OEM does not guess your ROM’s colour profile: the current appearance can remain until your ROM reapplies its display settings.',
           ),
         ),
         const SizedBox(height: 9),
@@ -9940,7 +9940,7 @@ class _ResolutionScreenState extends State<ResolutionScreen> {
               icon: Icons.check_circle_rounded,
               accent: const Color(0xFFFFBE63),
               message: isNative
-                  ? 'Reset to Rodin Essential native panel'
+                  ? 'Reset to Dash Essential native panel'
                   : 'Applied $label ($width × $height @ ${density}DPI)',
             ),
           ),
@@ -10014,7 +10014,7 @@ class _ResolutionScreenState extends State<ResolutionScreen> {
             density: nativeDensity,
             aspectRatio: '20:9',
             description:
-                'Rodin physical hardware panel resolution. Maximum sharpness and true 1:1 pixel rendering with zero scaling.',
+                'Dash physical hardware panel resolution. Maximum sharpness and true 1:1 pixel rendering with zero scaling.',
             accentColor: const Color(0xFF59BCFF),
             icon: Icons.auto_awesome_rounded,
             isActive: isNative,
@@ -10068,7 +10068,7 @@ class _ResolutionScreenState extends State<ResolutionScreen> {
             DetailHeader(title: 'Resolution', onBack: widget.onBack),
             const SizedBox(height: 4),
             Text(
-              'ROM-aware resolution and logical-density scaling for Rodin (1280×2772 1.5K AMOLED)',
+              'ROM-aware resolution and logical-density scaling for Dash (1280×2772 1.5K AMOLED)',
               style: TextStyle(fontSize: 13.5, color: colors.onSurfaceVariant),
             ),
             const SizedBox(height: 12),
@@ -10119,7 +10119,7 @@ class _ResolutionScreenState extends State<ResolutionScreen> {
                             const SizedBox(height: 2),
                             Text(
                               isNative
-                                  ? 'Rodin 1.5K AMOLED Native (1:1 Map)'
+                                  ? 'Dash 1.5K AMOLED Native (1:1 Map)'
                                   : isFhd
                                   ? 'FHD+ High Performance Mode'
                                   : isHd
@@ -10519,7 +10519,7 @@ class _ResolutionScreenState extends State<ResolutionScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   const Text(
-                    'Rodin Display Architecture',
+                    'Dash Display Architecture',
                     style: TextStyle(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w800,
@@ -11142,7 +11142,7 @@ class _ZramSwapScreenState extends State<ZramSwapScreen> {
             badge: '8 GB DEFAULT',
             sizeMb: 8192,
             description:
-                'Recommended factory configuration for Rodin. Perfect balance of multitasking speed and battery life.',
+                'Recommended factory configuration for Dash. Perfect balance of multitasking speed and battery life.',
             accentColor: const Color(0xFF41C98A),
             icon: Icons.verified_rounded,
             isActive: !_isCustomMode && activeSizeMb == 8192,
@@ -11179,7 +11179,7 @@ class _ZramSwapScreenState extends State<ZramSwapScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Hardware memory compression, swap sizing, and kernel swappiness tuning for Rodin',
+                  'Hardware memory compression, swap sizing, and kernel swappiness tuning for Dash',
                   style: TextStyle(
                     fontSize: 13.5,
                     color: colors.onSurfaceVariant,
@@ -13421,7 +13421,7 @@ class _MaliGpuScreenState extends State<MaliGpuScreen> {
             thermalState < 0
                 ? 'Unavailable'
                 : (thermalState == 0
-                      ? '0 (Rodin Essential unrestricted override)'
+                      ? '0 (Dash Essential unrestricted override)'
                       : '$thermalState (vendor managed)'),
           ),
           _buildDetailRow(
@@ -13528,14 +13528,14 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
               icon: Icons.monitor_heart_rounded,
               accent: accent,
               title: snapshot.ready && !snapshot.serviceEnabled
-                  ? 'Rodin Essential Disabled'
+                  ? 'Dash Essential Disabled'
                   : snapshot.ready
                   ? 'System Health Normal'
                   : snapshot.connection == RodinConnectionState.connecting
                   ? 'Connecting to System Service'
                   : 'System Service Unavailable',
               subtitle: snapshot.ready && !snapshot.serviceEnabled
-                  ? 'Hardware control is paused; enable Rodin Essential in Settings'
+                  ? 'Hardware control is paused; enable Dash Essential in Settings'
                   : phase == 16
                   ? 'All hardware controllers and telemetry streams active'
                   : 'Waiting for system background service',

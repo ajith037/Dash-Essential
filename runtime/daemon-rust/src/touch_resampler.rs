@@ -21,7 +21,7 @@ pub fn start_background() {
 
 pub fn set_target_hz(target: i32) -> Result<(), String> {
     if target != 0 && target != 1000 {
-        return Err(format!("unsupported Rodin resampling target {target}"));
+        return Err(format!("unsupported Dash resampling target {target}"));
     }
 
     TARGET_HZ.store(target, Ordering::Release);
@@ -43,7 +43,7 @@ pub fn set_target_hz(target: i32) -> Result<(), String> {
     }
 
     Err(format!(
-        "Rodin touch resampler did not attach (code {})",
+        "Dash touch resampler did not attach (code {})",
         LAST_ERROR.load(Ordering::Acquire)
     ))
 }

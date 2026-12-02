@@ -336,7 +336,7 @@ pub(super) fn command(cmd: &str) -> Result<Value, String> {
         })
     {
         if !service_control::enabled() {
-            return Err("Rodin Essential is disabled".into());
+            return Err("Dash Essential is disabled".into());
         }
         let parts: Vec<_> = arg.split_whitespace().collect();
         if parts.len() != if range { 3 } else { 2 } {
@@ -388,7 +388,7 @@ pub(super) fn command(cmd: &str) -> Result<Value, String> {
     }
     if let Some(arg) = cmd.strip_prefix("ACTION subsystem.clocks.trial ") {
         if !service_control::enabled() {
-            return Err("Rodin Essential is disabled".into());
+            return Err("Dash Essential is disabled".into());
         }
         let kind = Kind::parse(arg)?;
         let root = kind.root();

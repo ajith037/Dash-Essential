@@ -600,7 +600,7 @@ class _SystemColorsPanelState extends State<SystemColorsPanel> {
           const SizedBox(height: 8),
           Text(
             'Use Android’s native Monet palette across compatible system '
-            'surfaces, apps and keyboards. Separate from Rodin’s own theme.',
+            'surfaces, apps and keyboards. Separate from Dash’s own theme.',
             style: description,
           ),
           const SizedBox(height: 18),
@@ -962,11 +962,11 @@ class _SystemColorsPanelState extends State<SystemColorsPanel> {
                   ? widget.connection == RodinConnectionState.connecting
                         ? 'Connecting to the system service. You can preview colors while it connects.'
                         : 'Preview only — the system service is offline. The updated '
-                              'Rodin backend is needed to apply colors.'
+                              'Dash backend is needed to apply colors.'
                   : palette.failed
                   ? palette.errorMessage
                   : 'This ROM does not expose Android’s native Material You '
-                        'update path. Preview remains available, but Rodin will '
+                        'update path. Preview remains available, but Dash will '
                         'not claim or fabricate a system-wide result.',
             ),
             const SizedBox(height: 12),

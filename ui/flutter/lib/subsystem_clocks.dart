@@ -177,7 +177,7 @@ class _SubsystemClocksScreenState extends State<SubsystemClocksScreen>
       const Padding(
         padding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         child: Text(
-          'Settings remain active when Rodin Essential closes. For now, reboot or daemon restart restores OEM settings. Thermal protection and suspend remain active.',
+          'Settings remain active when Dash Essential closes. For now, reboot or daemon restart restores OEM settings. Thermal protection and suspend remain active.',
           style: TextStyle(fontSize: 11, height: 1.5),
         ),
       ),

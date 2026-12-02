@@ -145,7 +145,7 @@ final class RodinPalettePreviewWorker {
           events.sendPort,
           onError: events.sendPort,
           onExit: events.sendPort,
-          debugName: 'Rodin palette preview',
+          debugName: 'Dash palette preview',
         ).then((Isolate isolate) {
           if (_disposed) {
             isolate.kill(priority: Isolate.immediate);

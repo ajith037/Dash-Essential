@@ -849,7 +849,7 @@ fn apply_charging_profile(profile: i32) -> Result<(), String> {
     }
 
     let fcc_path = charging_fcc_path()
-        .ok_or_else(|| "Rodin FCC charging control is unavailable".to_string())?;
+        .ok_or_else(|| "Dash FCC charging control is unavailable".to_string())?;
 
     if profile == 0 {
         // Release any Rodin Essential ceiling once, then return ownership to
@@ -2310,7 +2310,7 @@ fn find_touch_thp_config_offset(bytes: &[u8]) -> Option<usize> {
 }
 
 fn locate_touch_thp_layout() -> Result<TouchThpLayout, String> {
-    let pid = touch_service_pid().ok_or("Rodin touch service process not found")?;
+    let pid = touch_service_pid().ok_or("Dash touch service process not found")?;
     let maps = fs::read_to_string(format!("/proc/{pid}/maps"))
         .map_err(|e| format!("touch service maps: {e}"))?;
     let library_base = maps
@@ -2356,7 +2356,7 @@ fn locate_touch_thp_layout() -> Result<TouchThpLayout, String> {
         }
     }
 
-    Err("Rodin THP timing block not found".into())
+    Err("Dash THP timing block not found".into())
 }
 
 fn read_touch_thp_rate(layout: TouchThpLayout, address: u64) -> Result<u16, String> {
@@ -2376,7 +2376,7 @@ fn read_touch_thp_rate(layout: TouchThpLayout, address: u64) -> Result<u16, Stri
 
 fn write_touch_thp_rate(rate: u16) -> Result<TouchThpLayout, String> {
     if !matches!(rate, 240 | 480) {
-        return Err(format!("unsupported Rodin THP rate {rate}"));
+        return Err(format!("unsupported Dash THP rate {rate}"));
     }
 
     let layout = locate_touch_thp_layout()?;
@@ -2571,11 +2571,11 @@ fn apply_touch_driver_fallback(profile: i32, panel: i32) -> Result<(), String> {
     }
 
     if panel != 1 {
-        return Err("Rodin TouchFeature HAL unavailable for this panel".into());
+        return Err("Dash TouchFeature HAL unavailable for this panel".into());
     }
 
     if !matches!(profile, 1 | 2) {
-        return Err("this touch profile requires the Rodin vendor touch HAL".into());
+        return Err("this touch profile requires the Dash vendor touch HAL".into());
     }
 
     let value = if profile == 1 { "0" } else { "1" };
@@ -6536,7 +6536,7 @@ pub fn handle_command(line: &str) -> String {
             return format!("ERR {error}");
         }
         if !service_control::enabled() {
-            return "ERR Rodin Essential is disabled; enable it in Settings".into();
+            return "ERR Dash Essential is disabled; enable it in Settings".into();
         }
         if let Err(error) = capture_feature_original(cmd) {
             return format!("ERR {error}");
